@@ -11,8 +11,8 @@
 	<groupId>com.enterprise</groupId>
 	<artifactId>hris-payroll-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>hris-payroll-api</name>
+	<description>Enterprise HRIS and Payroll Management System - Backend REST API</description>
 	<url/>
 	<licenses>
 		<license/>
