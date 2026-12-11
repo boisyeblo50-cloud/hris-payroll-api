@@ -1,10 +1,39 @@
-HELP.md
+# ===== Build output (Maven) =====
 target/
-.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+# ===== Spring Initializr =====
+HELP.md
+
+# ===== Secrets & konfigurasi lokal (JANGAN PERNAH di-commit) =====
+.env
+.env.*
+!.env.example
+*.local.yaml
+*.local.yml
+application-local.yaml
+application-local.yml
+*.pem
+*.key
+*.p12
+*.jks
+
+# ===== Logs =====
+logs/
+*.log
+
+# ===== VS Code =====
+.vscode/
+
+# ===== IntelliJ IDEA =====
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# ===== Eclipse / STS =====
 .apt_generated
 .classpath
 .factorypath
@@ -13,13 +42,7 @@ target/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
+# ===== NetBeans =====
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -29,5 +52,7 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
