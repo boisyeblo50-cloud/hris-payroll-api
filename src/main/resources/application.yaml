@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: hris-payroll-api
+
+  # ===== Koneksi Oracle Database =====
+  datasource:
+    # Service name FREEPDB1 (pluggable database di container oracle-free)
+    url: ${DB_URL:jdbc:oracle:thin:@//localhost:1521/FREEPDB1}
+    username: ${DB_USERNAME:hris}
+    # Tanpa nilai default: password WAJIB diset lewat environment variable
+    password: ${DB_PASSWORD}
+    hikari:
+      pool-name: HrisHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  # ===== JPA / Hibernate =====
+  jpa:
+    # Tutup koneksi DB setelah service selesai, jangan sampai view/JSON dirender
+    open-in-view: false
+    hibernate:
+      # Hibernate hanya memvalidasi; perubahan struktur tabel lewat Flyway
+      ddl-auto: validate
+    properties:
+      hibernate:
+        # Simpan dan baca timestamp dalam UTC
+        jdbc:
+          time_zone: UTC
+
+  # ===== Flyway Migration =====
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+# ===== Actuator =====
+management:
+  endpoints:
+    web:
+      exposure:
+        # Hanya health dan info yang dibuka ke luar
+        include: health,info
+  endpoint:
+    health:
+      # Tampilkan status per komponen (db, disk) tanpa detail sensitif
+      show-components: always
+
+logging:
+  level:
+    org.flywaydb: info
