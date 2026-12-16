@@ -53,11 +53,22 @@ These cannot be used as identifiers. Use the replacement.
 | `start`, `end` | `start_date`, `end_date` |
 | `size`, `mode`, `file`, `access` | `file_size`, `work_mode`, `file_name`, `access_scope` |
 
-Full list (run as `SYSTEM`):
+Oracle's official list is in the SQL Language Reference ("Oracle SQL Reserved Words and Keywords"). The view `V$RESERVED_WORDS` is incomplete and must not be used as the source of truth. In a live test on Oracle 23.26.4, `ACCESS`, `SESSION`, `UID`, `VALIDATE` and `ROW` are not flagged there, yet `CREATE TABLE` rejects them with `ORA-03050: invalid identifier ... is a reserved word`.
 
-```sql
-SELECT keyword FROM v$reserved_words WHERE reserved = 'Y' ORDER BY keyword;
+The only reliable check is to try the name. Test one word (replace `LEVEL` and the password):
+
+```powershell
+$w = 'LEVEL'; "BEGIN EXECUTE IMMEDIATE 'CREATE TABLE zz_t ($w NUMBER)'; EXECUTE IMMEDIATE 'DROP TABLE zz_t PURGE'; END;`n/`nEXIT;" | docker exec -i oracle-free sqlplus -s hris/<hris-password>@localhost:1521/FREEPDB1
 ```
+
+`PL/SQL procedure successfully completed.` means the word is allowed. `ORA-03050` means it is reserved.
+
+Live test result (Oracle 23.26.4, 2026-12-15):
+
+| Result | Words |
+| --- | --- |
+| Rejected (`ORA-03050`) | `ACCESS`, `SESSION`, `UID`, `VALIDATE`, `ROW` |
+| Allowed | `TYPE`, `STATUS`, `NAME`, `POSITION`, `CODE`, `REMARKS` |
 
 ## 4. Primary keys (Decided)
 
